@@ -6,9 +6,9 @@
 
 A tiny native macOS menu bar app that shows the desktop (Space) number, position dots and the open windows the moment you switch desktops, with no lag.
 
-![SpaceHUD on a real MacBook Air: switching desktops with Ctrl+←/→](docs/images/demo.gif)
+![SpaceHUD on a real MacBook Air: the HUD appears the moment you switch, across full-screen and Split View desktops](docs/images/demo.gif)
 
-Recorded on a MacBook Air. [Full-resolution video (MP4)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
+Real recording on a MacBook Air, desktops 2 → 3 → 4 → 5 → 4 → 3 → 2, zoomed in on the HUD. [High-quality video (MP4, full resolution, 60 fps)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
 
 ## Features
 
@@ -124,9 +124,9 @@ SpaceHUD sends nothing over the network. Its only socket is a UDP listener on `1
 
 맥에서 데스크톱(Space)을 바꾸는 순간, 지연 없이 데스크톱 번호·위치 도트·열린 창 이름을 띄워 주는 작은 메뉴바 앱입니다.
 
-![실제 맥북에어에서 Ctrl+←/→로 데스크톱 전환](docs/images/demo.gif)
+![실제 맥북에어에서 전체화면·분할 데스크톱을 넘기는 순간 HUD가 뜨는 모습](docs/images/demo.gif)
 
-맥북에어에서 실제로 녹화했습니다. [원본 크기 영상(MP4)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
+맥북에어에서 실제로 녹화했습니다. 데스크톱 2 → 3 → 4 → 5 → 4 → 3 → 2, HUD 부분 확대. [고화질 영상(MP4, 원본 해상도, 60fps)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
 
 ## 기능
 
