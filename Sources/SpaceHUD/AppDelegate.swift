@@ -757,6 +757,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        // Version from Info.plist (CFBundleShortVersionString), shown greyed out so people can tell which build they run.
+        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+            let versionItem = NSMenuItem(title: LF("Version %@", version), action: nil, keyEquivalent: "")
+            versionItem.isEnabled = false
+            menu.addItem(versionItem)
+        }
+
         let quitItem = NSMenuItem(title: L("Quit SpaceHUD"), action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)

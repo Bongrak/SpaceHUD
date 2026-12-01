@@ -18,6 +18,7 @@
 "Window Title Access: Allowed ✓" = "창 제목 읽기 권한: 허용됨 ✓";
 "Allow Window Title Access…" = "창 제목 읽기 권한 허용하기…";
 "Quit SpaceHUD" = "SpaceHUD 종료";
+"Version %@" = "버전 %@";
 
 /* 이름 지정 창 */
 "Name Full Screen “%@”" = "전체화면 '%@' 이름 지정";

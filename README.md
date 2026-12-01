@@ -31,10 +31,23 @@ Settings:
 ## Requirements
 
 - macOS 14 Sonoma or later
-- Apple silicon or Intel Mac (`build.sh` builds for the Mac it runs on)
-- Xcode or the Command Line Tools (`xcode-select --install`) to build
+- Apple silicon or Intel Mac (the release DMG runs on both; `build.sh` builds for the Mac it runs on)
+- Only to build from source: Xcode or the Command Line Tools (`xcode-select --install`)
 
-## Build and install
+## Install
+
+### Download
+
+1. Download `SpaceHUD-x.y.z.dmg` from [Releases](https://github.com/Bongrak/SpaceHUD/releases/latest).
+2. Open it and drag **SpaceHUD** onto **Applications**.
+3. Open SpaceHUD from Applications. The first time, macOS may say it cannot verify the developer:
+   - macOS 15 Sequoia or later: click **Done**, then System Settings → Privacy & Security → scroll down → **Open Anyway** next to SpaceHUD.
+   - macOS 14 Sonoma: right-click SpaceHUD.app → **Open** → **Open** works too (so does the Settings button above).
+   - Or in Terminal: `xattr -dr com.apple.quarantine /Applications/SpaceHUD.app`
+
+SpaceHUD is not notarized by Apple: it is a personal open-source project without a paid Apple Developer account. You can read and build every line yourself (below). Releases are signed with the same self-signed certificate every time, so Screen Recording permission stays on when you update to a newer release.
+
+### Build from source
 
 ```bash
 git clone https://github.com/Bongrak/SpaceHUD.git
@@ -45,17 +58,19 @@ cp -R build/SpaceHUD.app /Applications/SpaceHUD.app
 open /Applications/SpaceHUD.app
 ```
 
+### After installing
+
 A number badge appears in the menu bar. Switch desktops to see the HUD.
 
 **Window titles need Screen Recording permission.** macOS hides other apps' window titles unless an app has Screen Recording permission. SpaceHUD never captures your screen; it only reads window titles. Without it the HUD still shows the desktop number and app names. To allow it: menu bar badge → **Allow Window Title Access…** → turn SpaceHUD on in System Settings → Privacy & Security → Screen Recording.
 
-**Optional: a self-signed certificate keeps that permission across rebuilds.** Without one, `build.sh` signs ad-hoc, and macOS treats every new build as a new app, so you turn Screen Recording on again after each rebuild. To avoid that, make a code-signing certificate once:
+**Optional, when you build yourself: a self-signed certificate keeps that permission across rebuilds.** Without one, `build.sh` signs ad-hoc, and macOS treats every new build as a new app, so you turn Screen Recording on again after each rebuild. To avoid that, make a code-signing certificate once:
 
 1. Open Keychain Access → menu **Keychain Access → Certificate Assistant → Create a Certificate…**
 2. Name: `SpaceHUD Local Signing`, Identity Type: Self-Signed Root, Certificate Type: **Code Signing** → Create.
 3. Run `./build.sh` again. It prints `identity: SpaceHUD Local Signing`.
 
-A certificate with another name works too: `SPACEHUD_SIGN_IDENTITY="My Cert" ./build.sh`.
+A certificate with another name works too: `SPACEHUD_SIGN_IDENTITY="My Cert" ./build.sh`. `./build.sh --release` builds a universal app (Apple silicon + Intel).
 
 Debug log: run `/Applications/SpaceHUD.app/Contents/MacOS/SpaceHUD --debug` and read `~/Library/Logs/SpaceHUD.log`.
 
@@ -128,10 +143,23 @@ SpaceHUD sends nothing over the network. Its only socket is a UDP listener on `1
 ## 요구 사항
 
 - macOS 14 Sonoma 이상
-- 애플 실리콘 또는 인텔 맥(`build.sh`는 실행한 맥의 CPU용으로 빌드)
-- 빌드용 Xcode 또는 Command Line Tools(`xcode-select --install`)
+- 애플 실리콘 또는 인텔 맥(릴리스 DMG는 둘 다에서 돌고, `build.sh`는 실행한 맥의 CPU용으로 빌드)
+- 직접 빌드할 때만: Xcode 또는 Command Line Tools(`xcode-select --install`)
 
-## 빌드와 설치
+## 설치
+
+### 내려받기
+
+1. [Releases](https://github.com/Bongrak/SpaceHUD/releases/latest)에서 `SpaceHUD-x.y.z.dmg`를 받습니다.
+2. 열어서 **SpaceHUD**를 **Applications**(응용 프로그램)로 끌어 넣습니다.
+3. 응용 프로그램에서 SpaceHUD를 엽니다. 처음에 "확인되지 않은 개발자" 경고가 나올 수 있습니다:
+   - macOS 15 Sequoia 이상: **완료**를 누른 뒤 시스템 설정 → 개인정보 보호 및 보안 → 아래로 내려 SpaceHUD 옆 **그래도 열기**.
+   - macOS 14 Sonoma: SpaceHUD.app을 오른쪽 클릭 → **열기** → **열기**도 됩니다(위 설정 버튼도 됨).
+   - 또는 터미널: `xattr -dr com.apple.quarantine /Applications/SpaceHUD.app`
+
+SpaceHUD는 애플 공증을 받지 않았습니다. 유료 Apple 개발자 계정 없이 하는 개인 오픈소스 프로젝트라서입니다. 모든 코드를 읽고 직접 빌드할 수 있습니다(아래). 릴리스는 매번 같은 자체 서명 인증서로 서명해서, 새 릴리스로 업데이트해도 화면 기록 권한이 유지됩니다.
+
+### 소스에서 빌드
 
 ```bash
 git clone https://github.com/Bongrak/SpaceHUD.git
@@ -142,17 +170,19 @@ cp -R build/SpaceHUD.app /Applications/SpaceHUD.app
 open /Applications/SpaceHUD.app
 ```
 
+### 설치한 뒤
+
 메뉴바에 번호 배지가 생깁니다. 데스크톱을 바꾸면 HUD가 뜹니다.
 
 **창 제목을 보려면 화면 기록 권한이 필요합니다.** macOS는 화면 기록 권한이 없는 앱에게 다른 앱의 창 제목을 숨깁니다. SpaceHUD는 화면을 찍지 않고 창 제목만 읽습니다. 권한이 없어도 데스크톱 번호와 앱 이름은 나옵니다. 켜는 법: 메뉴바 배지 → **창 제목 읽기 권한 허용하기…** → 시스템 설정 → 개인정보 보호 및 보안 → 화면 기록에서 SpaceHUD를 켭니다.
 
-**선택: 자체 서명 인증서가 있으면 다시 빌드해도 권한이 유지됩니다.** 인증서가 없으면 `build.sh`가 ad-hoc으로 서명하고, macOS는 새 빌드를 새 앱으로 봐서 빌드할 때마다 화면 기록 권한을 다시 켜야 합니다. 한 번만 인증서를 만들어 두면 됩니다:
+**선택(직접 빌드할 때): 자체 서명 인증서가 있으면 다시 빌드해도 권한이 유지됩니다.** 인증서가 없으면 `build.sh`가 ad-hoc으로 서명하고, macOS는 새 빌드를 새 앱으로 봐서 빌드할 때마다 화면 기록 권한을 다시 켜야 합니다. 한 번만 인증서를 만들어 두면 됩니다:
 
 1. 키체인 접근 → 메뉴 **키체인 접근 → 인증서 지원 → 인증서 생성…**
 2. 이름: `SpaceHUD Local Signing`, 신원 유형: 자체 서명 루트, 인증서 유형: **코드 서명** → 생성.
 3. `./build.sh`를 다시 실행하면 `identity: SpaceHUD Local Signing`이 찍힙니다.
 
-다른 이름의 인증서는 `SPACEHUD_SIGN_IDENTITY="내 인증서" ./build.sh`로 씁니다.
+다른 이름의 인증서는 `SPACEHUD_SIGN_IDENTITY="내 인증서" ./build.sh`로 씁니다. `./build.sh --release`는 애플 실리콘·인텔 겸용(universal) 앱을 만듭니다.
 
 디버그 로그: `/Applications/SpaceHUD.app/Contents/MacOS/SpaceHUD --debug`로 실행하면 `~/Library/Logs/SpaceHUD.log`에 남습니다.
 
