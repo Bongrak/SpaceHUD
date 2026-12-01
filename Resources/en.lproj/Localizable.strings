@@ -1,0 +1,2 @@
+/* English is the key itself (Sources/SpaceHUD L("…")), so this table stays empty.
+   The folder must exist so macOS picks English for every non-Korean system language. */

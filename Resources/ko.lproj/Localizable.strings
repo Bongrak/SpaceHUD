@@ -1,0 +1,107 @@
+/* SpaceHUD 한국어. 키는 영어 원문(Sources/SpaceHUD의 L("…")/LF("…")). 확인: tools/l10n-check/run.sh */
+
+/* HUD (0ms 경로, HotStrings가 한 번만 찾는다) */
+"Desktop %d" = "데스크탑 %d";
+" and " = " 및 ";
+"No open windows" = "열린 창 없음";
+"%d open windows" = "열린 창 %d개";
+"1 open window" = "열린 창 1개";
+"+%d more" = "+%d개";
+
+/* 메뉴바 */
+"Settings & Themes…" = "설정 및 테마…";
+"Preview HUD Now" = "지금 HUD 미리보기";
+"Name This Desktop…" = "현재 데스크탑 이름 지정…";
+"Launch at Login" = "로그인 시 자동 실행";
+"Launch at Login (allow it in System Settings)" = "로그인 시 자동 실행 (시스템 설정에서 허용 필요)";
+"Keyboard 0 ms signal unavailable (port 49271 in use)" = "키보드 0ms 신호를 못 받음 (포트 49271 사용 중)";
+"Window Title Access: Allowed ✓" = "창 제목 읽기 권한: 허용됨 ✓";
+"Allow Window Title Access…" = "창 제목 읽기 권한 허용하기…";
+"Quit SpaceHUD" = "SpaceHUD 종료";
+
+/* 이름 지정 창 */
+"Name Full Screen “%@”" = "전체화면 '%@' 이름 지정";
+"Name Desktop %d" = "데스크탑 %d 이름 지정";
+"The name stays with this set of apps, even if you make the full screen again. Leave it empty to go back to the default (“%@”)." = "이 앱 조합으로 전체화면을 다시 만들어도 같은 이름이 나옵니다. 비워두면 기본 이름('%@')으로 돌아갑니다.";
+"Leave it empty to go back to the default (“%@”). You can name every desktop at once in Settings." = "비워두면 기본 이름('%@')으로 돌아갑니다. 모든 데스크톱 이름은 설정 창에서 한 번에 정할 수 있습니다.";
+"Save" = "저장";
+"Cancel" = "취소";
+
+/* 로그인 항목 실패 안내 */
+"Could not turn on Launch at Login" = "로그인 시 자동 실행을 켜지 못했습니다";
+"macOS said: %@" = "macOS 응답: %@";
+"macOS did not turn the login item on (status: %d)." = "macOS가 로그인 항목을 켜지 않았습니다(상태: %d).";
+"SpaceHUD is running outside /Applications (%@). Move it to /Applications and try again." = "SpaceHUD가 /Applications 밖(%@)에서 실행 중입니다. /Applications로 옮긴 뒤 다시 켜 보세요.";
+"macOS may refuse an ad-hoc signed build." = "서명이 임시(ad-hoc)인 빌드는 macOS가 거부할 수 있습니다.";
+"To turn it on by hand: System Settings → General → Login Items → click + under Open at Login and add SpaceHUD." = "직접 켜기: 시스템 설정 → 일반 → 로그인 항목 → '로그인 시 열기'의 + 버튼으로 SpaceHUD를 추가하세요.";
+"Open Login Items Settings" = "로그인 항목 설정 열기";
+"Close" = "닫기";
+
+/* 설정 창 */
+"SpaceHUD Settings" = "SpaceHUD 설정";
+"Theme" = "테마";
+"Background Opacity" = "투명도";
+"Display Time" = "표시 시간";
+"%.1f s" = "%.1f초";
+"Position & Pixel Nudge" = "위치 및 픽셀 미세 조정";
+"Top" = "상단 중앙";
+"Center" = "화면 중앙";
+"Bottom" = "하단 중앙";
+"X (←→)" = "X (좌우)";
+"Y (↑↓)" = "Y (상하)";
+"Tip: + moves X to the right and Y down." = "팁: X는 +일수록 오른쪽, Y는 +일수록 아래쪽으로 이동합니다.";
+"Window Names" = "창 이름 표시";
+"Fixed rows" = "여러 줄 고정";
+"Scrolling line" = "한 줄 흐르기";
+"Max rows" = "최대 줄 수";
+"%d rows" = "%d줄";
+"Many windows wrap onto fixed rows. Past the row limit the rest fold into a “+N more” chip." = "창이 많으면 줄을 바꿔 고정해 보이고, 최대 줄 수를 넘으면 마지막에 '+N개'로 묶습니다.";
+"Many windows scroll sideways on one line." = "창이 많으면 한 줄로 옆으로 흘러가며 보입니다.";
+"Live Preview" = "실시간 미리보기";
+"Show on Screen" = "실제 화면에 띄워보기";
+
+/* 설정 창: 데스크톱 이름 */
+"Desktop Names" = "데스크톱 이름";
+"Leave empty for the default name" = "비워두면 기본 이름";
+"Reading desktops…" = "데스크톱 목록을 읽는 중…";
+"All displays (shared desktops)" = "모든 모니터 (같은 데스크톱 공유)";
+"Display" = "모니터";
+"Display %d" = "모니터 %d";
+" (main)" = " (메인)";
+"Full screen · shares the name with the same apps" = "전체화면 · 같은 앱 조합이라 이름을 공유함";
+"Full screen · the name follows these apps" = "전체화면 · 앱 조합에 이름이 붙음";
+" +%d" = " 외 %d";
+"%d windows" = "창 %d개";
+"Names you set by number before were not moved where that number is now a full-screen space: %@. Type them again in the row you want." = "예전에 번호로 정한 이름 중 지금 전체화면 칸에 걸린 것은 옮기지 않았습니다: %@. 원하는 칸에 다시 적어 주세요.";
+"#%d “%@”" = "%d번 '%@'";
+"Dismiss" = "안내 지우기";
+"A normal desktop keeps its name by its place on the display (counting only normal desktops). A full screen or Split View space keeps its name by the apps in it, so the name comes back when you make the same full screen again." = "일반 데스크톱은 모니터 안의 순서(전체화면 칸은 빼고 센 번호)에, 전체화면·분할 전체화면은 안에 든 앱 조합에 이름이 붙습니다. 전체화면을 풀었다가 같은 앱으로 다시 만들어도 같은 이름이 나옵니다.";
+
+/* 설정 창 미리보기 견본(macOS 한국어 앱 이름) */
+"Notes" = "메모";
+"Terminal" = "터미널";
+"Preview" = "미리보기";
+"Calendar" = "캘린더";
+"Mail" = "메일";
+"Music" = "음악";
+"Reminders" = "미리 알림";
+"Photos" = "사진";
+"Messages" = "메시지";
+"Shopping List" = "장보기 목록";
+"Meeting Notes" = "회의 메모";
+"Downloads" = "다운로드";
+"Applications" = "응용 프로그램";
+"Documents" = "문서";
+"Swift Documentation" = "Swift 문서";
+"Screenshot.png" = "스크린샷.png";
+"December" = "12월";
+"Inbox" = "받은 편지함";
+"Library" = "보관함";
+"Budget" = "가계부";
+"Report" = "보고서";
+
+/* 미리보기 도구 견본(tools/theme-preview, tools/docs-images) */
+"Built-in Retina Display" = "내장 Retina 디스플레이";
+"External Display" = "외장 모니터";
+"Coding" = "개발";
+"Work" = "작업";

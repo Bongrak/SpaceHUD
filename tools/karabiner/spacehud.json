@@ -1,0 +1,54 @@
+{
+  "title": "SpaceHUD",
+  "rules": [
+    {
+      "description": "SpaceHUD: Ctrl+←/→ 데스크탑 전환 때 HUD에 0ms 신호 보내기",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_control"
+              ]
+            },
+            {
+              "shell_command": "/Applications/SpaceHUD.app/Contents/MacOS/spacehud-ping L"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_control"
+              ]
+            },
+            {
+              "shell_command": "/Applications/SpaceHUD.app/Contents/MacOS/spacehud-ping R"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
