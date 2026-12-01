@@ -1,7 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 # Builds for this Mac's CPU (arm64 = Apple silicon, x86_64 = Intel).
-ARCH="$(uname -m)"
+# ./build.sh --release builds a universal app (arm64 + x86_64, joined with lipo) for a downloadable release.
+ARCHS=("$(uname -m)")
+if [[ "${1:-}" == "--release" ]]; then
+  ARCHS=(arm64 x86_64)
+elif [[ $# -gt 0 ]]; then
+  echo "usage: $0 [--release]" >&2
+  exit 2
+fi
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="SpaceHUD"
@@ -14,29 +21,53 @@ RESOURCES="$CONTENTS/Resources"
 rm -rf "$APP_BUNDLE"
 mkdir -p "$MACOS" "$RESOURCES"
 
-echo "[1/4] Compiling Swift sources..."
-swiftc \
-  -O \
-  -target "$ARCH-apple-macosx14.0" \
-  -framework AppKit \
-  -framework SwiftUI \
-  -framework CoreGraphics \
-  -framework Combine \
-  "$ROOT_DIR/Sources/SpaceHUD/Localization.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/SpaceMonitor.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/SpacePredictor.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/SpaceNames.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/InstantTriggers.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/SettingsStore.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/HUDView.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/HUDPanelController.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/SettingsWindowController.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/AppDelegate.swift" \
-  "$ROOT_DIR/Sources/SpaceHUD/main.swift" \
-  -o "$MACOS/$APP_NAME"
+SOURCES=(
+  "$ROOT_DIR/Sources/SpaceHUD/Localization.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/SpaceMonitor.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/SpacePredictor.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/SpaceNames.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/InstantTriggers.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/SettingsStore.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/HUDView.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/HUDPanelController.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/SettingsWindowController.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/AppDelegate.swift"
+  "$ROOT_DIR/Sources/SpaceHUD/main.swift"
+)
+ARCH_DIR="$BUILD_DIR/arch"
+rm -rf "$ARCH_DIR"
+mkdir -p "$ARCH_DIR"
 
-echo "[2/4] Compiling spacehud-ping helper..."
-clang -O2 -arch "$ARCH" "$ROOT_DIR/Sources/ping/spacehud-ping.c" -o "$MACOS/spacehud-ping"
+APP_SLICES=()
+PING_SLICES=()
+for ARCH in "${ARCHS[@]}"; do
+  echo "[1/4] Compiling Swift sources ($ARCH)..."
+  swiftc \
+    -O \
+    -target "$ARCH-apple-macosx14.0" \
+    -framework AppKit \
+    -framework SwiftUI \
+    -framework CoreGraphics \
+    -framework Combine \
+    "${SOURCES[@]}" \
+    -o "$ARCH_DIR/$APP_NAME-$ARCH"
+  APP_SLICES+=("$ARCH_DIR/$APP_NAME-$ARCH")
+
+  echo "[2/4] Compiling spacehud-ping helper ($ARCH)..."
+  clang -O2 -arch "$ARCH" -mmacosx-version-min=14.0 "$ROOT_DIR/Sources/ping/spacehud-ping.c" -o "$ARCH_DIR/spacehud-ping-$ARCH"
+  PING_SLICES+=("$ARCH_DIR/spacehud-ping-$ARCH")
+done
+
+if [[ ${#ARCHS[@]} -gt 1 ]]; then
+  echo "      Joining ${ARCHS[*]} with lipo..."
+  lipo -create "${APP_SLICES[@]}" -output "$MACOS/$APP_NAME"
+  lipo -create "${PING_SLICES[@]}" -output "$MACOS/spacehud-ping"
+else
+  cp "${APP_SLICES[0]}" "$MACOS/$APP_NAME"
+  cp "${PING_SLICES[0]}" "$MACOS/spacehud-ping"
+fi
+rm -rf "$ARCH_DIR"
+echo "      $(lipo -archs "$MACOS/$APP_NAME") (app), $(lipo -archs "$MACOS/spacehud-ping") (spacehud-ping)"
 
 echo "[3/4] Copying app icon and languages..."
 # Icon source: tools/app-icon/AppIcon.swift, rebuild with tools/app-icon/make.sh [midnight|pastel|bonglab]
