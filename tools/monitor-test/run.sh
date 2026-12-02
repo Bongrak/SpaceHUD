@@ -10,5 +10,5 @@ mkdir -p "$ROOT/build"
 swiftc -target "$ARCH-apple-macosx14.0" -framework AppKit -framework SwiftUI \
   "$S/Localization.swift" "$S/SpaceMonitor.swift" "$S/SpacePredictor.swift" "$S/SpaceNames.swift" "$S/SettingsStore.swift" "$S/HUDView.swift" "$S/HUDPanelController.swift" \
   "$ROOT/tools/theme-preview/stub.swift" "$ROOT/tools/monitor-test/main.swift" -o "$OUT"
-# 기대값은 한국어 문구(데스크탑 1, A 및 B)로 적었다.
+# 기대값은 한국어 문구(데스크톱 1, A 및 B)로 적었다.
 SPACEHUD_LPROJ="$ROOT/Resources/ko.lproj" "$OUT"

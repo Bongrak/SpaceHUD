@@ -11,7 +11,7 @@ Notes for contributors, in Korean: where each piece lives and why it is built th
   - 비공개 CGS 함수는 `CGSPrivate`가 실행 중에 `dlsym`으로 찾는다(정적 링크하면 macOS 업데이트로 이름이 바뀔 때 앱이 시작도 못 함). 못 찾으면 그 기능만 꺼지고 기존 대체 길(NSWorkspace 알림, 한 칸짜리 스냅샷, `canJoinAllSpaces` 패널)로 간다
   - 2초 주기 백그라운드 RAM 캐시로 모든 스페이스의 창 목록을 미리 보관 → 전환 시 API 대기 없이 `0.01ms` 예측 표시
   - `CGSRegisterConnectionNotifyProc` (`1400/1401/1402` Space 이벤트, `1204~1207` Mission Control 이벤트) 등록
-  - 미션 컨트롤 판정(macOS 27.2 실측): 미션 컨트롤은 Dock이 아니라 `WindowManager`가 그린다. 열려 있는 동안만 화면 전체 크기 WindowManager 창(layer 19, 여는 중엔 18)과 스페이스 막대(layer 14·15)가 화면에 있다. 평소 WindowManager 창은 음수 layer(배경)뿐이다. Dock 바는 화면 전체 크기 layer-20 Dock 창이라 일반 데스크탑과 미션 컨트롤 양쪽에 다 있어서 신호로 쓰지 않는다. 창 주인 이름과 layer는 화면 기록 권한 없이도 읽힌다(창 제목만 숨겨짐). CGS 1204~1207 이벤트는 실측한 맥에서 오지 않았다.
+  - 미션 컨트롤 판정(macOS 27.2 실측): 미션 컨트롤은 Dock이 아니라 `WindowManager`가 그린다. 열려 있는 동안만 화면 전체 크기 WindowManager 창(layer 19, 여는 중엔 18)과 스페이스 막대(layer 14·15)가 화면에 있다. 평소 WindowManager 창은 음수 layer(배경)뿐이다. Dock 바는 화면 전체 크기 layer-20 Dock 창이라 일반 데스크톱과 미션 컨트롤 양쪽에 다 있어서 신호로 쓰지 않는다. 창 주인 이름과 layer는 화면 기록 권한 없이도 읽힌다(창 제목만 숨겨짐). CGS 1204~1207 이벤트는 실측한 맥에서 오지 않았다.
   - `--debug`에서는 0.25초마다 판정이 바뀔 때 `MC-watch result=… rule=… windows=[…]` 한 줄을 남긴다.
   - 모니터가 여럿이면 모든 디스플레이의 스페이스를 캐시하고, 예측은 마우스가 있는 디스플레이, 확정 이벤트는 활성 스페이스가 속한 디스플레이 기준
 - `Sources/SpaceHUD/SpacePredictor.swift`
@@ -25,7 +25,7 @@ Notes for contributors, in Korean: where each piece lives and why it is built th
   - 전체화면 기본 이름은 미션 컨트롤처럼 `Safari 및 메모`(영어: `Safari and Notes`)(CGS 칸 정보 `TileLayoutManager.TileSpaces`의 appName, 왼쪽부터). 정한 이름이 우선
   - 키와 기본 이름은 2초 백그라운드 캐시가 미리 만들어 `SpaceSnapshot.nameKey/defaultTitle`에 담는다. HUD 0ms 경로의 `SettingsStore.displayName(for:)`은 사전 한 번 찾기만 한다
   - 예전 키(`"1"`, `"2"`)는 앱 시작 때 메인 모니터의 그 번호 칸이 일반 데스크톱이면 그 칸 키로 옮긴다. 전체화면 칸에 걸린 예전 이름은 앱 조합에 붙이지 않고 `unplaced:N`에 보관해 설정 창에 안내한다
-  - 설정 창 '데스크톱 이름' 절(모니터별 목록, 열린 앱 힌트)과 메뉴바 `현재 데스크탑 이름 지정…`(입력칸 자동 포커스). 칸 배치가 바뀔 때만 `SpaceMonitor.onLayoutChange`가 알린다
+  - 설정 창 '데스크톱 이름' 절(모니터별 목록, 열린 앱 힌트)과 메뉴바 `현재 데스크톱 이름 지정…`(입력칸 자동 포커스). 칸 배치가 바뀔 때만 `SpaceMonitor.onLayoutChange`가 알린다
 - `Sources/SpaceHUD/InstantTriggers.swift`
   - **키보드 0ms:** `127.0.0.1:49271` 로컬 UDP 리스너 (Karabiner가 `Ctrl+←/→` 때 `spacehud-ping L/R` 호출. 설정법은 README의 Karabiner 절과 `tools/karabiner/spacehud.json`)
   - **트랙패드 0ms:** `MultitouchSupport.framework` (`MTDeviceCreateList`, `MTRegisterContactFrameCallback`)로 3~4손가락 가로/세로 쓸기 권한 없이 즉시 감지
@@ -35,7 +35,7 @@ Notes for contributors, in Korean: where each piece lives and why it is built th
   - `refreshOnly: true` 갱신은 이미 닫힌 HUD를 다시 띄우지 않음
 - `Sources/SpaceHUD/Localization.swift`, `Resources/{en,ko}.lproj`
   - 화면 문구는 영어 원문을 키로 `L("…")`/`LF("…", …)`로 찾고, 한국어는 `Resources/ko.lproj/Localizable.strings`에 있다. 시스템 언어가 한국어면 한국어, 그 밖에는 영어(`CFBundleDevelopmentRegion` = en)
-  - HUD 0ms 경로의 문구(`데스크탑 N`, `열린 창 N개`, `+N개`, ` 및 `)는 `HotStrings`가 처음 한 번만 찾아 두고 그 뒤로는 `String(format:)`만 한다
+  - HUD 0ms 경로의 문구(`데스크톱 N`, `열린 창 N개`, `+N개`, ` 및 `)는 `HotStrings`가 처음 한 번만 찾아 두고 그 뒤로는 `String(format:)`만 한다
   - 앱 번들 없이 도는 도구·시험은 `SPACEHUD_LPROJ=Resources/ko.lproj`처럼 언어 폴더를 고른다. 문구 표 검사: `tools/l10n-check/run.sh`
 - `Sources/SpaceHUD/HUDView.swift` & `SettingsStore.swift` & `SettingsWindowController.swift`
   - 테마 12종: 기존 5종 (`Midnight Glass`, `Frosted Light`, `Obsidian Neon`, `Warm Amber`, `Pure Minimal`) + 새 7종 (`Bong Lab`, `Night Pastel`, `Lavender Milk`, `Mint Soda`, `Peach Cream`, `Editorial Paper`, `Terminal`)

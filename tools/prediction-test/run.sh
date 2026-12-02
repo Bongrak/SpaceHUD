@@ -12,5 +12,5 @@ swiftc -target "$ARCH-apple-macosx14.0" \
   "$ROOT_DIR/Sources/SpaceHUD/SpaceNames.swift" \
   "$ROOT_DIR/tools/prediction-test/main.swift" \
   -o "$OUT"
-# 기대값은 한국어 문구(데스크탑 2, A 및 B)로 적었다.
+# 기대값은 한국어 문구(데스크톱 2, A 및 B)로 적었다.
 SPACEHUD_LPROJ="$ROOT_DIR/Resources/ko.lproj" "$OUT"

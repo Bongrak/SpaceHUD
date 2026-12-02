@@ -2,7 +2,7 @@
   "title": "SpaceHUD",
   "rules": [
     {
-      "description": "SpaceHUD: Ctrl+←/→ 데스크탑 전환 때 HUD에 0ms 신호 보내기",
+      "description": "SpaceHUD: Ctrl+←/→ desktop switch sends a 0 ms signal to the HUD",
       "manipulators": [
         {
           "type": "basic",

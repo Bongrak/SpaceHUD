@@ -18,7 +18,7 @@ func win(_ owner: String, _ layer: Int, _ x: Int, _ y: Int, _ w: Int, _ h: Int, 
 }
 let display = [CGRect(x: 0, y: 0, width: 2560, height: 1440)]
 let cases: [(String, [[String: Any]], Bool)] = [
-    ("평소 데스크탑(Dock 바 하나, 배경)", [win("Dock", 20, 0, 0, 2560, 1440), win("WindowManager", -2147483624, 0, 0, 2560, 1440)], false),
+    ("평소 데스크톱(Dock 바 하나, 배경)", [win("Dock", 20, 0, 0, 2560, 1440), win("WindowManager", -2147483624, 0, 0, 2560, 1440)], false),
     ("W1 미션 컨트롤 화면 전체 layer 19", [win("Dock", 20, 0, 0, 2560, 1440), win("WindowManager", 19, 0, 0, 2560, 1440)], true),
     ("W2 스페이스 막대 layer 15", [win("WindowManager", 15, 400, 10, 300, 120)], true),
     ("스테이지 매니저 왼쪽 썸네일(아래쪽)", [win("WindowManager", 15, 10, 500, 200, 150)], false),
@@ -97,18 +97,18 @@ do {
                       fullScreenAppName: full ? title : nil, windows: [], screenFrame: .zero, visibleFrame: .zero,
                       displayUUID: "D1", nameKey: key, defaultTitle: title)
     }
-    let named = snap("desk:D1:3", 3, "데스크탑 3")
+    let named = snap("desk:D1:3", 3, "데스크톱 3")
     let split = snap("apps:com.apple.Terminal,com.apple.dt.Xcode", 2, "Xcode 및 Terminal", full: true)
     let plainSplit = snap("apps:com.apple.Safari,com.apple.Notes", 5, "Safari 및 메모", full: true)
-    let unnamed = snap("desk:D2:1", 1, "데스크탑 1")
+    let unnamed = snap("desk:D2:1", 1, "데스크톱 1")
     check("이름: 정한 이름 우선", store.displayName(for: named) == "이름 3" && store.displayName(for: split) == "개발",
           "\(store.displayName(for: named)), \(store.displayName(for: split))")
     check("이름: 분할 전체화면 기본 'A 및 B'", store.displayName(for: plainSplit) == "Safari 및 메모", store.displayName(for: plainSplit))
-    check("이름: 모니터 B 1번은 기본 이름", store.displayName(for: unnamed) == "데스크탑 1", store.displayName(for: unnamed))
+    check("이름: 모니터 B 1번은 기본 이름", store.displayName(for: unnamed) == "데스크톱 1", store.displayName(for: unnamed))
     store.setCustomName("  AI 개발  ", forKey: "desk:D2:1")
     let trimmed = store.displayName(for: unnamed)
     store.setCustomName("   ", forKey: "desk:D2:1")
-    check("이름: 저장 때 공백 지움, 비우면 기본", trimmed == "AI 개발" && store.displayName(for: unnamed) == "데스크탑 1"
+    check("이름: 저장 때 공백 지움, 비우면 기본", trimmed == "AI 개발" && store.displayName(for: unnamed) == "데스크톱 1"
           && store.customNames["desk:D2:1"] == nil, "\(trimmed) → \(store.displayName(for: unnamed))")
 
     let snaps = [named, split, plainSplit, unnamed]
@@ -127,7 +127,7 @@ do {
     store.customNames = ["1": "메인", "2": "개발"]
     let moved = store.migrateLegacyNames(mainKeys: ["desk:Main:1", "apps:com.apple.Terminal,com.apple.dt.Xcode"])
     check("이름 이전(설정 저장소)", moved == 2 && !store.hasLegacyNames
-          && store.displayName(for: snap("desk:Main:1", 1, "데스크탑 1")) == "메인"
+          && store.displayName(for: snap("desk:Main:1", 1, "데스크톱 1")) == "메인"
           && store.displayName(for: split) == "Xcode 및 Terminal" && store.unplacedLegacyNames.map { "\($0.0)=\($0.1)" } == ["2=개발"],
           "\(store.customNames.sorted { $0.key < $1.key }), 보관 \(store.unplacedLegacyNames)")
 }
