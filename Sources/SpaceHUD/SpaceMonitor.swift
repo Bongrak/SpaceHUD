@@ -127,7 +127,7 @@ struct SpaceEntry {
     var nameKey: String = ""
     /// 전체화면 칸의 앱 이름(왼쪽부터). 보통 데스크톱은 빈 배열.
     var apps: [String] = []
-    /// 사용자 이름이 없을 때 쓰는 기본 이름("데스크탑 2", "Safari 및 메모"). 캐시를 채울 때 만든다(HUD 경로에서 계산 안 함).
+    /// 사용자 이름이 없을 때 쓰는 기본 이름("데스크톱 2", "Safari 및 메모"). 캐시를 채울 때 만든다(HUD 경로에서 계산 안 함).
     var title: String = ""
 }
 

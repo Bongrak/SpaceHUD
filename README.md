@@ -90,10 +90,14 @@ Trackpad swipes are 0 ms out of the box. For `Ctrl+←/→`, macOS only says the
    mkdir -p ~/.config/karabiner/assets/complex_modifications
    cp tools/karabiner/spacehud.json ~/.config/karabiner/assets/complex_modifications/
    ```
-3. Karabiner-Elements Settings → **Complex Modifications** → **Add predefined rule** → **Enable** next to `SpaceHUD: Ctrl+←/→ …`.
+3. Karabiner-Elements Settings → **Complex Modifications** → **Add predefined rule** → **Enable** next to `SpaceHUD: Ctrl+←/→ desktop switch sends a 0 ms signal to the HUD`.
 4. Press `Ctrl+→`: the HUD now appears together with the slide.
 
-The rule still sends the original `Ctrl+←/→` and also runs `spacehud-ping L/R` (a tiny helper inside the app that sends one UDP packet to `127.0.0.1:49271`). To leave out a device such as a mouse with programmable buttons, add `"conditions": [{"type": "device_unless", "identifiers": [{"vendor_id": …, "product_id": …}]}]` to the rule.
+The rule takes `Ctrl+←/→` from either Control key, sends it on as left `Control+←/→` (so macOS still switches the desktop), and also runs `spacehud-ping L/R` (a tiny helper inside the app that sends one UDP packet to `127.0.0.1:49271`).
+
+The rule calls the helper at `/Applications/SpaceHUD.app/Contents/MacOS/spacehud-ping`. If SpaceHUD is somewhere else, change both `shell_command` paths in the copied `spacehud.json` before adding the rule. Otherwise the key still switches desktops but the 0 ms signal silently never arrives, and the HUD comes late as before.
+
+To leave out a device such as a mouse with programmable buttons, add `"conditions": [{"type": "device_unless", "identifiers": [{"vendor_id": …, "product_id": …}]}]` to the rule.
 
 ## Private macOS APIs
 
@@ -109,7 +113,7 @@ SpaceHUD sends nothing over the network. Its only socket is a UDP listener on `1
 ## Development
 
 - Tests without touching the screen: `tools/prediction-test/run.sh`, `tools/monitor-test/run.sh`, `tools/l10n-check/run.sh`
-- Off-screen renders: `tools/theme-preview/render.sh` (into `build/captures/`), `tools/docs-images/make.sh` (the images above)
+- Off-screen renders: `tools/theme-preview/render.sh` (into `build/captures/`), `tools/docs-images/make.sh` (`themes.png`, `rows.png`, `switch.gif`, `settings-en.png`, `settings-ko.png` in `docs/images/`; the demo GIF at the top is a real screen recording and is not made by this script)
 - How it works inside: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## License
@@ -208,10 +212,14 @@ open /Applications/SpaceHUD.app
    mkdir -p ~/.config/karabiner/assets/complex_modifications
    cp tools/karabiner/spacehud.json ~/.config/karabiner/assets/complex_modifications/
    ```
-3. Karabiner-Elements 설정 → **Complex Modifications** → **Add predefined rule** → `SpaceHUD: Ctrl+←/→ …` 옆 **Enable**.
+3. Karabiner-Elements 설정 → **Complex Modifications** → **Add predefined rule** → `SpaceHUD: Ctrl+←/→ desktop switch sends a 0 ms signal to the HUD` 옆 **Enable**.
 4. `Ctrl+→`를 누르면 HUD가 넘김과 함께 뜹니다.
 
-규칙은 원래 키(`Ctrl+←/→`)를 그대로 보내고, `spacehud-ping L/R`(앱 안의 작은 도우미, `127.0.0.1:49271`로 UDP 한 번)만 더 부릅니다. 버튼을 바꿔 쓰는 마우스처럼 특정 기기를 빼려면 규칙에 `"conditions": [{"type": "device_unless", "identifiers": [{"vendor_id": …, "product_id": …}]}]`를 더합니다.
+규칙은 왼쪽·오른쪽 어느 Control로 누른 `Ctrl+←/→`든 받아 왼쪽 `Control+←/→`로 보내고(그래서 macOS 데스크톱 전환은 그대로 됩니다), `spacehud-ping L/R`(앱 안의 작은 도우미, `127.0.0.1:49271`로 UDP 한 번)을 더 부릅니다.
+
+규칙은 도우미를 `/Applications/SpaceHUD.app/Contents/MacOS/spacehud-ping` 경로로 부릅니다. SpaceHUD를 다른 곳에 두었다면 규칙을 추가하기 전에 복사한 `spacehud.json`의 `shell_command` 경로 두 곳을 고칩니다. 고치지 않으면 키로 데스크톱은 넘어가지만 0ms 신호는 아무 오류 없이 가지 않고, HUD는 예전처럼 늦게 뜹니다.
+
+버튼을 바꿔 쓰는 마우스처럼 특정 기기를 빼려면 규칙에 `"conditions": [{"type": "device_unless", "identifiers": [{"vendor_id": …, "product_id": …}]}]`를 더합니다.
 
 ## 비공개 macOS API
 
@@ -227,7 +235,7 @@ SpaceHUD는 네트워크로 아무것도 보내지 않습니다. 쓰는 소켓�
 ## 개발
 
 - 화면을 건드리지 않는 시험: `tools/prediction-test/run.sh`, `tools/monitor-test/run.sh`, `tools/l10n-check/run.sh`
-- 화면 밖 렌더: `tools/theme-preview/render.sh`(`build/captures/`), `tools/docs-images/make.sh`(위 그림)
+- 화면 밖 렌더: `tools/theme-preview/render.sh`(`build/captures/`), `tools/docs-images/make.sh`(`docs/images/`의 `themes.png`, `rows.png`, `switch.gif`, `settings-en.png`, `settings-ko.png`. 맨 위 데모 GIF는 실제 화면 녹화라 이 스크립트로 만들지 않습니다)
 - 내부 구조: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## 라이선스

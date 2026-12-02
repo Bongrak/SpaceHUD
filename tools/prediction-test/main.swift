@@ -189,7 +189,7 @@ do {
 
     check("기본 이름: 분할 'A 및 B'", SpaceNames.defaultTitle(index: 2, isFullScreen: true, apps: ["Xcode", "Terminal"]) == "Xcode 및 Terminal"
           && SpaceNames.defaultTitle(index: 3, isFullScreen: true, apps: ["Safari", "Safari"]) == "Safari"
-          && SpaceNames.defaultTitle(index: 4, isFullScreen: false, apps: []) == "데스크탑 4",
+          && SpaceNames.defaultTitle(index: 4, isFullScreen: false, apps: []) == "데스크톱 4",
           "\(SpaceNames.defaultTitle(index: 2, isFullScreen: true, apps: ["Xcode", "Terminal"]))")
     // 미션 컨트롤이 쓰는 칸 정보(TileSpaces)를 왼쪽부터
     let tiles: [String: Any] = ["TileLayoutManager": ["TileSpaces": [
