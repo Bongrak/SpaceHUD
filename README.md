@@ -10,6 +10,10 @@ A tiny native macOS menu bar app that shows the desktop (Space) number, position
 
 Real recording on a MacBook Air, desktops 2 → 3 → 4 → 5 → 4 → 3 → 2, zoomed in on the HUD. [High-quality video (MP4, full resolution, 60 fps)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
 
+![SpaceHUD intro: the HUD stays centered while the desktops behind it change, then cycles through the 12 themes](docs/images/intro.gif)
+
+Intro video: an animated demo, with a real recording near the end.
+
 ## Features
 
 - **0 ms HUD on switch**: three/four-finger trackpad swipes are caught as they start, and the HUD shows the new desktop on the first frame of the slide animation, not after it.
@@ -131,6 +135,10 @@ SpaceHUD sends nothing over the network. Its only socket is a UDP listener on `1
 ![실제 맥북에어에서 전체화면·분할 데스크톱을 넘기는 순간 HUD가 뜨는 모습](docs/images/demo.gif)
 
 맥북에어에서 실제로 녹화했습니다. 데스크톱 2 → 3 → 4 → 5 → 4 → 3 → 2, HUD 부분 확대. [고화질 영상(MP4, 원본 해상도, 60fps)](https://github.com/Bongrak/SpaceHUD/releases/download/v1.0.0/SpaceHUD-demo.mp4)
+
+![SpaceHUD 소개 영상: HUD는 가운데 그대로 있고 뒤의 데스크톱만 바뀐 다음, 테마 12종이 차례로 나온다](docs/images/intro.gif)
+
+소개 영상: 움직임을 그려서 만든 영상이고, 뒤쪽에 실제 녹화가 나온다.
 
 ## 기능
 
